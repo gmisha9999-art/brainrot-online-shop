@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainrot Store - STEAL THE BRAINROT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #ffffff; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { text-align: center; padding: 40px 0; border-bottom: 1px solid #2d4059; margin-bottom: 40px; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(45deg, #00b4d8, #90e0ef); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .product-card { background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 25px; border: 1px solid #2d4059; transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 180, 216, 0.2); border-color: #00b4d8; }
+        .product-title { font-size: 1.4rem; margin-bottom: 10px; color: #00b4d8; }
+        .product-price { font-size: 1.8rem; font-weight: bold; color: #90e0ef; margin: 15px 0; }
+        .product-description { color: #caf0f8; margin-bottom: 20px; min-height: 60px; }
+        .btn { background: linear-gradient(45deg, #00b4d8, #0077b6); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: bold; transition: all 0.3s ease; width: 100%; }
+        .btn:hover { background: linear-gradient(45deg, #0077b6, #00b4d8); transform: scale(1.05); }
+        .btn:disabled { background: #2d4059; cursor: not-allowed; transform: none; }
+        .btn-copy { background: #28a745; margin-left: 10px; padding: 8px 15px; width: auto; font-size: 0.9rem; }
+        .cart-section { background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 30px; margin-top: 40px; border: 1px solid #2d4059; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #2d4059; }
+        .cart-total { text-align: right; font-size: 1.5rem; font-weight: bold; margin: 20px 0; color: #90e0ef; }
+        .payment-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); z-index: 1000; }
+        .modal-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #1a1a2e; padding: 30px; border-radius: 15px; border: 2px solid #00b4d8; max-width: 500px; width: 95%; max-height: 90vh; overflow-y: auto; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #90e0ef; background: none; border: none; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #90e0ef; font-weight: bold; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #2d4059; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: white; font-size: 1rem; }
+        .payment-info { background: rgba(0, 180, 216, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #00b4d8; }
+        .payment-item { margin: 15px 0; }
+        .copy-section { display: flex; align-items: center; margin: 8px 0; }
+        .copy-text { flex: 1; padding: 10px; background: rgba(255, 255, 255, 0.1); border-radius: 5px; border: 1px solid #2d4059; font-family: monospace; color: #00ff00; }
+        .instructions { background: rgba(255, 193, 7, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #ffc107; }
+        .notification { position: fixed; top: 20px; right: 20px; padding: 15px 25px; background: #00b4d8; color: white; border-radius: 8px; z-index: 1001; display: none; }
+        .loading { display: none; text-align: center; color: #90e0ef; margin: 10px 0; font-style: italic; }
+        .empty-cart { text-align: center; color: #90e0ef; font-style: italic; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Brainrot Store</h1>
+            <p class="subtitle">Эксклюзивные товары из игры STEAL THE BRAINROT • Доставка в Roblox</p>
+        </header>
+
+        <section class="products-grid">
+            <div class="product-card">
+                <h3 class="product-title">Брейнрот "ХАОС"</h3>
+                <div class="product-price">999 ₽</div>
+                <p class="product-description">Полное погружение в цифровой хаос. Эксклюзивный контент для истинных ценителей.</p>
+                <button class="btn add-to-cart" data-id="1" data-name='Брейнрот "ХАОС"' data-price="999">Добавить в корзину</button>
+            </div>
+            <div class="product-card">
+                <h3 class="product-title">Брейнрот "ГЛЮКИ"</h3>
+                <div class="product-price">1 499 ₽</div>
+                <p class="product-description">Искажение реальности высшего уровня. Премиальный цифровой опыт.</p>
+                <button class="btn add-to-cart" data-id="2" data-name='Брейнрот "ГЛЮКИ"' data-price="1499">Добавить в корзину</button>
+            </div>
+            <div class="product-card">
+                <h3 class="product-title">Брейнрот "АПОКАЛИПСИС"</h3>
+                <div class="product-price">1 999 ₽</div>
+                <p class="product-description">Конечная стадия цифровой эволюции. Коллекционное издание.</p>
+                <button class="btn add-to-cart" data-id="3" data-name='Брейнрот "АПОКАЛИПСИС"' data-price="1999">Добавить в корзину</button>
+            </div>
+        </section>
+
+        <section class="cart-section">
+            <h2>🛒 Корзина</h2>
+            <div id="cart-items" class="empty-cart">Корзина пуста</div>
+            <div class="cart-total">Итого: <span id="total-amount">0</span> ₽</div>
+            <button class="btn" id="checkout-btn">💎 Перейти к оплате</button>
+            <button class="btn" id="clear-cart" style="background: #2d4059; margin-top: 10px;">🗑️ Очистить корзину</button>
+        </section>
+
+        <div class="instructions">
+            <h3>📋 Как совершить покупку:</h3>
+            <ol>
+                <li>Выберите товары и добавьте в корзину</li>
+                <li>Перейдите в корзину и нажмите "Перейти к оплате"</li>
+                <li>Укажите Roblox ник для доставки</li>
+                <li>Оплатите переводом на номер через Сбербанк</li>
+                <li>Товар будет доставлен в течение 24 часов</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="payment-modal" id="payment-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <h2>💎 Оплата заказа</h2>
+            <div class="order-summary">
+                <h4>Ваш заказ:</h4>
+                <div id="order-items"></div>
+                <div class="cart-total">Общая сумма: <span id="order-total">0</span> ₽</div>
+            </div>
+
+            <div class="form-group">
+                <label for="roblox-username">🎮 Ваш Roblox ник:</label>
+                <input type="text" id="roblox-username" placeholder="Введите точно как в игре" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user-telegram">📞 Ваш Telegram для связи:</label>
+                <input type="text" id="user-telegram" placeholder="@username или номер телефона" required>
+            </div>
+
+            <div class="payment-info">
+                <h3>📱 Оплата через Сбербанк</h3>
+                <div class="payment-item">
+                    <label>Номер телефона:</label>
+                    <div class="copy-section">
+                        <div class="copy-text" id="copy-phone">79001234567</div>
+                        <button class="btn btn-copy" onclick="copyToClipboard('copy-phone')">Копировать</button>
+                    </div>
+                </div>
+                <div class="payment-item">
+                    <label>Сумма к оплате:</label>
+                    <div class="copy-section">
+                        <div class="copy-text" id="copy-amount">0 рублей</div>
+                        <button class="btn btn-copy" onclick="copyToClipboard('copy-amount')">Копировать</button>
+                    </div>
+                </div>
+                <div class="payment-item">
+                    <label>Комментарий к переводу:</label>
+                    <div class="copy-section">
+                        <div class="copy-text" id="copy-comment">BR12345</div>
+                        <button class="btn btn-copy" onclick="copyToClipboard('copy-comment')">Копировать</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h4>📋 Инструкция по оплате:</h4>
+                <ol>
+                    <li>Откройте приложение <strong>Сбербанк Онлайн</strong></li>
+                    <li>Нажмите <strong>"Переводы"</strong></li>
+                    <li>Выберите <strong>"По номеру телефона"</strong></li>
+                    <li>Введите номер: <strong id="display-phone">79001234567</strong></li>
+                    <li>Укажите сумму: <strong id="display-amount">0 рублей</strong></li>
+                    <li>В комментарии напишите: <strong id="display-comment">BR12345</strong></li>
+                    <li>Подтвердите перевод</li>
+                    <li><strong>Сохраните скриншот чека!</strong></li>
+                </ol>
+            </div>
+
+            <div class="loading" id="loading">Отправка данных администратору...</div>
+            <button class="btn" id="confirm-order">✅ Подтвердить заказ</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        const paymentData = { phone: '79193560680', name: 'Михаил Карпенко' };
+        let cart = JSON.parse(localStorage.getItem('brainrot_cart')) || [];
+        let currentOrderId = '';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCart();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = { id: this.dataset.id, name: this.dataset.name, price: parseInt(this.dataset.price) };
+                    addToCart(product);
+                });
+            });
+            document.getElementById('clear-cart').addEventListener('click', clearCart);
+            document.getElementById('checkout-btn').addEventListener('click', showPaymentModal);
+            document.getElementById('close-modal').addEventListener('click', closePaymentModal);
+            document.getElementById('confirm-order').addEventListener('click', confirmOrder);
+            document.getElementById('payment-modal').addEventListener('click', function(e) {
+                if (e.target === this) closePaymentModal();
+            });
+        }
+
+        function addToCart(product) {
+            cart.push(product);
+            updateCart();
+            showNotification(`✅ Добавлено: ${product.name}`);
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const totalAmount = document.getElementById('total-amount');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Корзина пуста</div>';
+                checkoutBtn.disabled = true;
+            } else {
+                cart.forEach((item, index) => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `<span>${item.name}</span><span>${item.price} ₽</span>`;
+                    cartItems.appendChild(cartItem);
+                    total += item.price;
+                });
+                checkoutBtn.disabled = false;
+            }
+
+            totalAmount.textContent = total;
+            localStorage.setItem('brainrot_cart', JSON.stringify(cart));
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            if (confirm('Очистить корзину?')) {
+                cart = [];
+                updateCart();
+                showNotification('🗑️ Корзина очищена');
+            }
+        }
+
+        function showPaymentModal() {
+            if (cart.length === 0) {
+                showNotification('📦 Корзина пуста');
+                return;
+            }
+
+            const modal = document.getElementById('payment-modal');
+            const orderItems = document.getElementById('order-items');
+            const orderTotal = document.getElementById('order-total');
+            
+            currentOrderId = 'BR' + Date.now();
+            const totalAmount = cart.reduce((sum, item) => sum + item.price, 0);
+
+            orderItems.innerHTML = '';
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `<span>${item.name}</span><span>${item.price} ₽</span>`;
+                orderItems.appendChild(itemElement);
+            });
+
+            orderTotal.textContent = totalAmount;
+            document.getElementById('copy-phone').textContent = paymentData.phone;
+            document.getElementById('copy-amount').textContent = totalAmount + ' рублей';
+            document.getElementById('copy-comment').textContent = currentOrderId;
+            document.getElementById('display-phone').textContent = paymentData.phone;
+            document.getElementById('display-amount').textContent = totalAmount + ' рублей';
+            document.getElementById('display-comment').textContent = currentOrderId;
+            document.getElementById('roblox-username').value = '';
+            document.getElementById('user-telegram').value = '';
+            modal.style.display = 'block';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').style.display = 'none';
+        }
+
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('✅ Скопировано в буфер обмена');
+            }).catch(err => {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification('✅ Скопировано в буфер обмена');
+            });
+        }
+
+        async function confirmOrder() {
+            const robloxUsername = document.getElementById('roblox-username').value.trim();
+            const telegram = document.getElementById('user-telegram').value.trim();
+
+            if (!robloxUsername || !telegram) {
+                showNotification('❌ Заполните все поля');
+                return;
+            }
+
+            if (robloxUsername.length < 3 || robloxUsername.length > 20) {
+                showNotification('❌ Roblox ник должен быть от 3 до 20 символов');
+                return;
+            }
+
+            const confirmBtn = document.getElementById('confirm-order');
+            const loading = document.getElementById('loading');
+            confirmBtn.disabled = true;
+            loading.style.display = 'block';
+
+            try {
+                const orderData = {
+                    id: currentOrderId,
+                    roblox_username: robloxUsername,
+                    telegram: telegram,
+                    items: cart,
+                    total: cart.reduce((sum, item) => sum + item.price, 0),
+                    timestamp: new Date().toLocaleString('ru-RU'),
+                    payment_phone: paymentData.phone,
+                    status: 'ожидает оплаты'
+                };
+
+                await sendOrderToServer(orderData);
+                localStorage.setItem('last_order', JSON.stringify(orderData));
+                
+                showFinalMessage(orderData);
+                showNotification('✅ Заказ оформлен! Данные отправлены администратору.');
+                closePaymentModal();
+                clearCart();
+
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('❌ Ошибка при отправке заказа. Попробуйте еще раз.');
+            } finally {
+                confirmBtn.disabled = false;
+                loading.style.display = 'none';
+            }
+        }
+
+        async function sendOrderToServer(orderData) {
+            const response = await fetch('/api/send-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            });
+
+            if (!response.ok) {
+                throw new Error('Ошибка сервера: ' + response.status);
+            }
+
+            const result = await response.json();
+            if (!result.success) {
+                throw new Error(result.error || 'Неизвестная ошибка');
+            }
+
+            return result;
+        }
+
+        function showFinalMessage(orderData) {
+            const message = `🎮 ВАШ ЗАКАЗ ПРИНЯТ!
+
+🆔 Номер заказа: ${orderData.id}
+🎮 Roblox ник: ${orderData.roblox_username}
+💎 Сумма к оплате: ${orderData.total} рублей
+
+📱 ДАННЫЕ ДЛЯ ОПЛАТЫ:
+💳 Номер телефона: ${paymentData.phone}
+💰 Сумма: ${orderData.total} рублей
+📝 Комментарий: ${orderData.id}
+
+⚡ ИНСТРУКЦИЯ:
+1. Оплатите заказ переводом на указанный номер
+2. Сохраните скриншот чека об оплате
+3. Отправьте скриншот в Telegram: ${orderData.telegram}
+4. Товар будет доставлен в течение 24 часов
+
+✅ Данные вашего заказа отправлены администратору`;
+
+            alert(message);
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            setTimeout(() => { notification.style.display = 'none'; }, 4000);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closePaymentModal();
+        });
+    </script>
+</body>
+</html>
